@@ -15,27 +15,26 @@ class ShellyBLUMotion extends IPSModule
         $this->ConnectParent('{C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}');
         $this->RegisterPropertyString('Topic', '');
 
-
         $this->RegisterVariableBoolean('Motion', $this->Translate('Motion'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
             'ICON'           => 'shield-exclamation',
-            'OPTIONS'      => json_encode([
-                        [
-                            'Value' => true,
-                            'Caption' => $this->Translate('Motion'),
-                            'IconActive' => false,
-                            'Icon' => '',
-                            'ColorActive' => true,
-                            'ColorValue' => 16711680
-                        ],
-                        [
-                            'Value' => false,
-                            'Caption' => $this->Translate('No Motion'),
-                            'IconActive' => false,
-                            'Icon' => '',
-                            'ColorActive' => true,
-                            'ColorValue' => 3329330
-                        ]
+            'OPTIONS'        => json_encode([
+                [
+                    'Value'       => true,
+                    'Caption'     => $this->Translate('Motion'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 16711680
+                ],
+                [
+                    'Value'       => false,
+                    'Caption'     => $this->Translate('No Motion'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 3329330
+                ]
             ])
         ], 0);
 
@@ -48,11 +47,10 @@ class ShellyBLUMotion extends IPSModule
             'STEP_SIZE'      => 0.01,
         ], 1);
 
-
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -77,9 +75,7 @@ class ShellyBLUMotion extends IPSModule
             'ICON'           => 'signal'
         ], 5);
 
-
     }
-
 
     public function ApplyChanges()
     {

@@ -16,9 +16,9 @@ class ShellyBLURCButton4 extends IPSModule
         $this->RegisterPropertyString('Topic', '');
 
         $this->RegisterVariableInteger('Button1', $this->Translate('Button 1'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -30,9 +30,9 @@ class ShellyBLURCButton4 extends IPSModule
         ], 0);
 
         $this->RegisterVariableInteger('Button2', $this->Translate('Button 2'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -44,9 +44,9 @@ class ShellyBLURCButton4 extends IPSModule
         ], 1);
 
         $this->RegisterVariableInteger('Button3', $this->Translate('Button 3'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -58,9 +58,9 @@ class ShellyBLURCButton4 extends IPSModule
         ], 2);
 
         $this->RegisterVariableInteger('Button4', $this->Translate('Button 4'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -99,7 +99,6 @@ class ShellyBLURCButton4 extends IPSModule
         $this->SetReceiveDataFilter('.*' . $Topic . '.*');
 
     }
-
 
     public function ReceiveData($JSONString)
     {

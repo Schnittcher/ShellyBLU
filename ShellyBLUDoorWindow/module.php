@@ -4,7 +4,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/../libs/vendor/SymconModulHelper/DebugHelper.php';
 require_once __DIR__ . '/../libs/MQTTHelper.php';
 
-
 class ShellyBLUDoorWindow extends IPSModule
 {
     use DebugHelper;
@@ -17,27 +16,27 @@ class ShellyBLUDoorWindow extends IPSModule
         $this->RegisterPropertyString('Topic', '');
 
         $this->RegisterVariableBoolean('Contact', $this->Translate('Contact'), [
-                'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-                'ICON'           => 'window',
-                'SUFFIX'         => '',
-                            'OPTIONS'      => json_encode([
-                            [
-                                'Value' => true,
-                                'Caption' => $this->Translate('Opend'),
-                                'IconActive' => false,
-                                'Icon' => '',
-                                'ColorActive' => true,
-                                'ColorValue' => 16711680
-                            ],
-                            [
-                                'Value' => false,
-                                'Caption' => $this->Translate('Closed'),
-                                'IconActive' => false,
-                                'Icon' => '',
-                                'ColorActive' => true,
-                                'ColorValue' => 3329330
-                            ]
-                ])
+            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'           => 'window',
+            'SUFFIX'         => '',
+            'OPTIONS'        => json_encode([
+                [
+                    'Value'       => true,
+                    'Caption'     => $this->Translate('Opend'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 16711680
+                ],
+                [
+                    'Value'       => false,
+                    'Caption'     => $this->Translate('Closed'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 3329330
+                ]
+            ])
         ], 0);
 
         $this->RegisterVariableFloat('Illumination', $this->Translate('Illumination'), [
@@ -84,7 +83,6 @@ class ShellyBLUDoorWindow extends IPSModule
         $this->SetReceiveDataFilter('.*' . $Topic . '.*');
 
     }
-
 
     public function ReceiveData($JSONString)
     {

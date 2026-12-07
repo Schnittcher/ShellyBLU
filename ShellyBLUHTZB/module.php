@@ -16,7 +16,6 @@ class ShellyBLUHTZB extends IPSModule
         $this->ConnectParent('{C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}');
         $this->RegisterPropertyString('Topic', '');
 
-
         $this->RegisterVariableFloat('Temperature', $this->Translate('Temperature'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
             'ICON'           => 'temperature-full',
@@ -36,9 +35,9 @@ class ShellyBLUHTZB extends IPSModule
         ], 1);
 
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],

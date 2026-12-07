@@ -22,9 +22,9 @@ class ShellyBLURemoteControlZB extends IPSModule
         ], 0);
 
         $this->RegisterVariableInteger('ButtonLeft', $this->Translate('Button left'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'arrow-left',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'arrow-left',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -32,9 +32,9 @@ class ShellyBLURemoteControlZB extends IPSModule
         ], 1);
 
         $this->RegisterVariableInteger('ButtonRight', $this->Translate('Button right'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'arrow-right',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'arrow-right',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -42,9 +42,9 @@ class ShellyBLURemoteControlZB extends IPSModule
         ], 2);
 
         $this->RegisterVariableInteger('Wheel', $this->Translate('Wheel'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'arrows-up-down',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'arrows-up-down',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Up'), 'IconValue' => '', 'Color' => 0],
@@ -86,9 +86,9 @@ class ShellyBLURemoteControlZB extends IPSModule
         ], 7);
 
         $this->RegisterVariableInteger('Battery', $this->Translate('Battery'), [
-           'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-           'ICON'           => 'battery-full',
-           'SUFFIX'         => ' %',
+            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'           => 'battery-full',
+            'SUFFIX'         => ' %',
         ], 8);
         $this->RegisterVariableString('Gateway', $this->Translate('Gateway'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,

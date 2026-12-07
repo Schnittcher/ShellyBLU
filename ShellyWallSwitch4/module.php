@@ -16,9 +16,9 @@ class ShellyWallSwitch4 extends IPSModule
         $this->RegisterPropertyString('Topic', '');
 
         $this->RegisterVariableInteger('Button1', $this->Translate('Button 1'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -30,9 +30,9 @@ class ShellyWallSwitch4 extends IPSModule
         ], 0);
 
         $this->RegisterVariableInteger('Button2', $this->Translate('Button 2'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -44,9 +44,9 @@ class ShellyWallSwitch4 extends IPSModule
         ], 1);
 
         $this->RegisterVariableInteger('Button3', $this->Translate('Button 3'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -57,9 +57,9 @@ class ShellyWallSwitch4 extends IPSModule
             ])
         ], 2);
         $this->RegisterVariableInteger('Button4', $this->Translate('Button 4'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -89,7 +89,7 @@ class ShellyWallSwitch4 extends IPSModule
 
         for ($btn = 1; $btn <= 4; $btn++) {
             for ($action = 1; $action <= 4; $action++) {
-                $this->RegisterPropertyInteger('Script-'.$btn.'-'.$action, 0);
+                $this->RegisterPropertyInteger('Script-' . $btn . '-' . $action, 0);
             }
         }
 
@@ -106,7 +106,7 @@ class ShellyWallSwitch4 extends IPSModule
         // Update Reference
         for ($btn = 1; $btn <= 4; $btn++) {
             for ($action = 1; $action <= 4; $action++) {
-                $id = $this->ReadPropertyInteger('Script-'.$btn.'-'.$action);
+                $id = $this->ReadPropertyInteger('Script-' . $btn . '-' . $action);
                 if ($id > 1) {
                     $this->RegisterReference($id);
                 }
@@ -115,17 +115,6 @@ class ShellyWallSwitch4 extends IPSModule
         }
     }
 
-    private function HandleButton(int $buttonID, int $buttonState)
-    {
-        if($buttonState<1 || $buttonState>4)
-            return;
-        $id = $this->ReadPropertyInteger('Script-'.$buttonID.'-'.$buttonState);
-
-        if ($id > 1) {
-            IPS_RunScript($id);
-        }
-    }
-    
     public function ReceiveData($JSONString)
     {
 
@@ -158,13 +147,24 @@ class ShellyWallSwitch4 extends IPSModule
                     $this->SetValue('Button2', $data['button'][1]);
                     $this->SetValue('Button3', $data['button'][2]);
                     $this->SetValue('Button4', $data['button'][3]);
-                    
+
                     $this->HandleButton(1, $data['button'][0]);
                     $this->HandleButton(2, $data['button'][1]);
                     $this->HandleButton(3, $data['button'][2]);
                     $this->HandleButton(4, $data['button'][3]);
                 }
             }
+        }
+    }
+
+    private function HandleButton(int $buttonID, int $buttonState)
+    {
+        if ($buttonState < 1 || $buttonState > 4)
+            return;
+        $id = $this->ReadPropertyInteger('Script-' . $buttonID . '-' . $buttonState);
+
+        if ($id > 1) {
+            IPS_RunScript($id);
         }
     }
 }

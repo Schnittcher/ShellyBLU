@@ -35,9 +35,9 @@ class ShellyBLUHTDisplayZB extends IPSModule
         ], 1);
 
         $this->RegisterVariableInteger('Light', $this->Translate('Light'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'circle-dot',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 0,  'IntervalMaxValue' => 0, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Dark'), 'IconValue' => '', 'Color' => 0],
@@ -46,18 +46,16 @@ class ShellyBLUHTDisplayZB extends IPSModule
             ])
         ], 2);
 
-
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'sun',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'sun',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
                 ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'Color' => 0],
             ])
         ], 3);
-
 
         $this->RegisterVariableInteger('Battery', $this->Translate('Battery'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
@@ -94,7 +92,7 @@ class ShellyBLUHTDisplayZB extends IPSModule
         if (!empty($this->ReadPropertyString('Topic'))) {
             $Buffer = json_decode($JSONString, true);
             $this->SendDebug('JSON', $Buffer, 0);
-            
+
             $Payload = json_decode($Buffer['Payload'], true);
 
             if (array_key_exists('rssi', $Payload)) {

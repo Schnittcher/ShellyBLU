@@ -1,6 +1,5 @@
 {
     "elements": [
-
         {
             "type": "ValidationTextBox",
             "name": "Topic",

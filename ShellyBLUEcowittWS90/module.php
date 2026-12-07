@@ -54,23 +54,23 @@ class ShellyBLUEcowittWS90 extends IPSModule
         $this->RegisterVariableBoolean('RainStatus', $this->Translate('Rain Status'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
             'ICON'           => 'raindrops',
-            'OPTIONS'      => json_encode([
-                    [
-                        'Value' => true,
-                        'Caption' => $this->Translate('Rain'),
-                        'IconActive' => false,
-                        'Icon' => '',
-                        'ColorActive' => true,
-                        'ColorValue' => 16711680
-                    ],
-                    [
-                        'Value' => false,
-                        'Caption' => $this->Translate('No Rain'),
-                        'IconActive' => false,
-                        'Icon' => '',
-                        'ColorActive' => true,
-                        'ColorValue' => 3329330
-                    ]
+            'OPTIONS'        => json_encode([
+                [
+                    'Value'       => true,
+                    'Caption'     => $this->Translate('Rain'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 16711680
+                ],
+                [
+                    'Value'       => false,
+                    'Caption'     => $this->Translate('No Rain'),
+                    'IconActive'  => false,
+                    'Icon'        => '',
+                    'ColorActive' => true,
+                    'ColorValue'  => 3329330
+                ]
             ])
         ], 4);
 
@@ -101,17 +101,17 @@ class ShellyBLUEcowittWS90 extends IPSModule
         ], 7);
 
         $this->RegisterVariableInteger('WindDirection', $this->Translate('Wind Direction'), [
-         'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-         'ICON'           => 'WindDirection',
-         'SUFFIX'         => ' °',
-         'PERCENTAGE'     => false,
+            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'           => 'WindDirection',
+            'SUFFIX'         => ' °',
+            'PERCENTAGE'     => false,
         ], 8);
 
         $this->RegisterVariableString('WindDirectionString', $this->Translate('Wind Direction'), [
-         'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-         'ICON'           => 'WindDirection',
-         'SUFFIX'         => '',
-         'PERCENTAGE'     => false,
+            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'           => 'WindDirection',
+            'SUFFIX'         => '',
+            'PERCENTAGE'     => false,
         ], 9);
 
         $this->RegisterVariableInteger('UVIndex', $this->Translate('UV Index'), [
@@ -278,12 +278,12 @@ class ShellyBLUEcowittWS90 extends IPSModule
     // Windrichtung in Text umwandeln
     public function mappingWindDirection(int $degree): string
     {
-        $directions = array(
-        "N","NNO","NO","ONO",
-        "O","OSO","SO","SSO",
-        "S","SSW","SW","WSW",
-        "W","WNW","NW","NNW"
-        );
+        $directions = [
+            'N', 'NNO', 'NO', 'ONO',
+            'O', 'OSO', 'SO', 'SSO',
+            'S', 'SSW', 'SW', 'WSW',
+            'W', 'WNW', 'NW', 'NNW'
+        ];
         $index = round($degree / 22.5) % 16;
         return $directions[$index];
 
