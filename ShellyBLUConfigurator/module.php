@@ -187,7 +187,7 @@ class ShellyBLUConfigurator extends IPSModule
 
         foreach ($InstanceIDs as $IDs) {
             foreach ($IDs as $id) {
-                $InstanceTopic = IPS_GetProperty($id, 'Topic');
+                $InstanceTopic = @IPS_GetProperty($id, 'Topic');
                 if (!is_string($InstanceTopic)) {
                     continue;
                 }
