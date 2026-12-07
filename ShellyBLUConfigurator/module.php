@@ -188,7 +188,11 @@ if (count($Devices) > 0) {
 
         foreach ($InstanceIDs as $IDs) {
             foreach ($IDs as $id) {
-                if (strtolower(IPS_GetProperty($id, 'Topic')) == $Topic) {
+                $InstanceTopic = IPS_GetProperty($id, 'Topic');
+                if (!is_string($InstanceTopic)) {
+                    continue;
+                }
+                if (strtolower($InstanceTopic) == $Topic) {
                     if (IPS_GetInstance($id)['ConnectionID'] === IPS_GetInstance($this->InstanceID)['ConnectionID']) {
                         return $id;
                     }
