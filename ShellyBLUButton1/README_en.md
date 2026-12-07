@@ -13,7 +13,6 @@ Field        | Description
 ------------ | -------------
 Topic | The Topic of the device.
 
-
 ## 2. Functions
 
 Currently, there are no public functions available.

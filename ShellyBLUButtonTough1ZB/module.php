@@ -16,9 +16,9 @@ class ShellyBLUButtonTough1ZB extends IPSModule
         $this->RegisterPropertyString('Topic', '');
 
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
-            'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
-            'ICON'           => 'sun',
-            'SUFFIX'         => '',
+            'PRESENTATION'     => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
+            'ICON'             => 'circle-dot',
+            'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
                 ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
@@ -55,7 +55,6 @@ class ShellyBLUButtonTough1ZB extends IPSModule
         $this->SetReceiveDataFilter('.*' . $Topic . '.*');
 
     }
-
 
     public function ReceiveData($JSONString)
     {
