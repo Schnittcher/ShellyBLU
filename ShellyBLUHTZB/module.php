@@ -22,7 +22,6 @@ class ShellyBLUHTZB extends IPSModule
             'SUFFIX'         => ' °C',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 0);
 
         $this->RegisterVariableFloat('RelativeHumidity', $this->Translate('Relative Humidity'), [
@@ -31,7 +30,6 @@ class ShellyBLUHTZB extends IPSModule
             'SUFFIX'         => ' %',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 1);
 
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
@@ -40,8 +38,8 @@ class ShellyBLUHTZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 2);
 

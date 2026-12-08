@@ -21,20 +21,20 @@ class ShellyBLUDoorWindow extends IPSModule
             'SUFFIX'         => '',
             'OPTIONS'        => json_encode([
                 [
-                    'Value'       => true,
-                    'Caption'     => $this->Translate('Opend'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 16711680
+                    'Value'            => true,
+                    'Caption'          => $this->Translate('Opend'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 16711680
                 ],
                 [
-                    'Value'       => false,
-                    'Caption'     => $this->Translate('Closed'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 3329330
+                    'Value'            => false,
+                    'Caption'          => $this->Translate('Closed'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 3329330
                 ]
             ])
         ], 0);
@@ -45,7 +45,6 @@ class ShellyBLUDoorWindow extends IPSModule
             'SUFFIX'         => ' lux',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 1);
 
         $this->RegisterVariableInteger('Rotation', $this->Translate('Rotation'), [

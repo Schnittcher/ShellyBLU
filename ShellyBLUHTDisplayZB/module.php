@@ -22,7 +22,6 @@ class ShellyBLUHTDisplayZB extends IPSModule
             'SUFFIX'         => ' °C',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 0);
 
         $this->RegisterVariableFloat('RelativeHumidity', $this->Translate('Relative Humidity'), [
@@ -31,7 +30,6 @@ class ShellyBLUHTDisplayZB extends IPSModule
             'SUFFIX'         => ' %',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 1);
 
         $this->RegisterVariableInteger('Light', $this->Translate('Light'), [
@@ -40,9 +38,9 @@ class ShellyBLUHTDisplayZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 0,  'IntervalMaxValue' => 0, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Dark'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Twilight'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 2,  'IntervalMaxValue' => 2, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Bright'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 0,  'IntervalMaxValue' => 0, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Dark'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Twilight'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 2,  'IntervalMaxValue' => 2, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Bright'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 2);
 
@@ -52,8 +50,8 @@ class ShellyBLUHTDisplayZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 3);
 

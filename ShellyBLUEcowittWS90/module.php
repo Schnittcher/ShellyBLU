@@ -21,7 +21,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' °C',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 0);
 
         $this->RegisterVariableFloat('WindChill', $this->Translate('Wind Chill'), [
@@ -30,7 +29,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' °C',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 1);
 
         $this->RegisterVariableFloat('RelativeHumidity', $this->Translate('Relative Humidity'), [
@@ -39,7 +37,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' %',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 2);
 
         $this->RegisterVariableFloat('Illumination', $this->Translate('Illumination'), [
@@ -48,7 +45,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' lux',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 3);
 
         $this->RegisterVariableBoolean('RainStatus', $this->Translate('Rain Status'), [
@@ -56,20 +52,20 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'ICON'           => 'raindrops',
             'OPTIONS'        => json_encode([
                 [
-                    'Value'       => true,
-                    'Caption'     => $this->Translate('Rain'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 16711680
+                    'Value'            => true,
+                    'Caption'          => $this->Translate('Rain'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 16711680
                 ],
                 [
-                    'Value'       => false,
-                    'Caption'     => $this->Translate('No Rain'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 3329330
+                    'Value'            => false,
+                    'Caption'          => $this->Translate('No Rain'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 3329330
                 ]
             ])
         ], 4);
@@ -80,7 +76,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' mm',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 5);
         $this->RegisterVariableFloat('WindSpeed', $this->Translate('Wind Speed'), [
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
@@ -88,7 +83,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' m/s',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 6);
 
         $this->RegisterVariableFloat('GustSpeed', $this->Translate('Gust Speed'), [
@@ -97,7 +91,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' m/s',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 7);
 
         $this->RegisterVariableInteger('WindDirection', $this->Translate('Wind Direction'), [
@@ -111,7 +104,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'PRESENTATION'   => VARIABLE_PRESENTATION_VALUE_PRESENTATION,
             'ICON'           => 'WindDirection',
             'SUFFIX'         => '',
-            'PERCENTAGE'     => false,
         ], 9);
 
         $this->RegisterVariableInteger('UVIndex', $this->Translate('UV Index'), [
@@ -135,7 +127,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' °C',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 12);
 
         $this->RegisterVariableFloat('CapacitorVoltage', $this->Translate('Capacitor Voltage'), [
@@ -144,7 +135,6 @@ class ShellyBLUEcowittWS90 extends IPSModule
             'SUFFIX'         => ' V',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 13);
 
         $this->RegisterVariableInteger('Battery', $this->Translate('Battery'), [

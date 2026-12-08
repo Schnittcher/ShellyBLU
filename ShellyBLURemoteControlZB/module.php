@@ -27,7 +27,7 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 1);
 
@@ -37,7 +37,7 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 2);
 
@@ -47,8 +47,8 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Up'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 2,  'IntervalMaxValue' => 2, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Down'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Up'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 2,  'IntervalMaxValue' => 2, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Down'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 3);
 
@@ -64,7 +64,6 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'         => ' °',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.1,
         ], 5);
 
         $this->RegisterVariableFloat('MagicWandY', $this->Translate('Magic Wand Y-Axis'), [
@@ -73,7 +72,6 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'         => ' °',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.1,
         ], 6);
 
         $this->RegisterVariableFloat('MagicWandZ', $this->Translate('Magic Wand Z-Axis'), [
@@ -82,7 +80,6 @@ class ShellyBLURemoteControlZB extends IPSModule
             'SUFFIX'         => ' °',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.1,
         ], 7);
 
         $this->RegisterVariableInteger('Battery', $this->Translate('Battery'), [

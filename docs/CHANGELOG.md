@@ -1,5 +1,10 @@
 # Changelog
 
+## 08.12.2026 - Version 2.0.6
+
+### Fixes
+- Mehrere Gerätemodule (u. a. DoorWindow, Motion, Motion ZB, Ecowitt WS90, HT-Varianten, Button- und Fernbedienungsmodule) registrierten Variablen mit ungültigen Darstellungs-Parametern (`OPTIONS`/`INTERVALS` mit dem Unterparameter `Icon` statt `IconValue` bzw. `Color` statt `ColorValue`, dem für diese Darstellung nicht definierten `STEP_SIZE` sowie `PERCENTAGE` bei einer Textvariable). Das führte zu Warnungen und dazu, dass Symcon die Schnittstellen-Instanz dieser Geräte nicht zuverlässig erstellen konnte ("InstanceInterface is not available").
+
 ## 07.12.2026 - Version 2.0.5
 
 ### Fixes

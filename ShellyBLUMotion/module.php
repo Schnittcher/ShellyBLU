@@ -20,20 +20,20 @@ class ShellyBLUMotion extends IPSModule
             'ICON'           => 'shield-exclamation',
             'OPTIONS'        => json_encode([
                 [
-                    'Value'       => true,
-                    'Caption'     => $this->Translate('Motion'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 16711680
+                    'Value'            => true,
+                    'Caption'          => $this->Translate('Motion'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 16711680
                 ],
                 [
-                    'Value'       => false,
-                    'Caption'     => $this->Translate('No Motion'),
-                    'IconActive'  => false,
-                    'Icon'        => '',
-                    'ColorActive' => true,
-                    'ColorValue'  => 3329330
+                    'Value'            => false,
+                    'Caption'          => $this->Translate('No Motion'),
+                    'IconActive'       => false,
+                    'IconValue'        => '',
+                    'ColorActive'      => true,
+                    'ColorValue'       => 3329330
                 ]
             ])
         ], 0);
@@ -44,7 +44,6 @@ class ShellyBLUMotion extends IPSModule
             'SUFFIX'         => ' lux',
             'DIGITS'         => 1,
             'PERCENTAGE'     => false,
-            'STEP_SIZE'      => 0.01,
         ], 1);
 
         $this->RegisterVariableInteger('Button', $this->Translate('Button'), [
@@ -53,8 +52,8 @@ class ShellyBLUMotion extends IPSModule
             'SUFFIX'           => '',
             'INTERVALS_ACTIVE' => true,
             'INTERVALS'        => json_encode([
-                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'Color' => 0],
-                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'Color' => 0],
+                ['IntervalMinValue' => 1,  'IntervalMaxValue' => 1, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Single'), 'IconValue' => '', 'ColorValue' => 0],
+                ['IntervalMinValue' => 254,  'IntervalMaxValue' => 254, 'ConstantActive' => true,  'ConstantValue' => $this->Translate('Hold'), 'IconValue' => '', 'ColorValue' => 0],
             ])
         ], 2);
 
