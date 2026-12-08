@@ -1,5 +1,11 @@
 # Changelog
 
+## 08.12.2026 - Version 2.0.7
+
+### Fixes
+- Mehrere Gerätemodule konnten mit einem Fatal Error abstürzen, wenn ihr breiter Empfangsfilter auch MQTT-Nachrichten ohne JSON-Objekt als Payload durchließ (z. B. Verfügbarkeits-Meldungen): `ReceiveData()` prüft die empfangenen Daten jetzt vor der Weiterverarbeitung.
+- Shelly BLU Configurator: Das Attribut `Devices` wurde in `ApplyChanges()` statt, wie vom SDK vorgeschrieben, in `Create()` registriert. Dadurch konnte es während eines Modul-Updates fehlen und `ReceiveData()` mit einem Fatal Error abstürzen.
+
 ## 08.12.2026 - Version 2.0.6
 
 ### Fixes

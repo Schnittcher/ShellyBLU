@@ -174,6 +174,9 @@ class ShellyBLUEcowittWS90 extends IPSModule
             $this->SendDebug('JSON', $Buffer, 0);
 
             $Payload = json_decode($Buffer['Payload'], true);
+            if (!is_array($Payload)) {
+                return;
+            }
 
             if (array_key_exists('rssi', $Payload)) {
                 $this->SetValue('RSSI', intval($Payload['rssi']));
